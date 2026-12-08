@@ -1,0 +1,1 @@
+V19.0 - SQLite database, call history, recording consent refusal hangup, MP3 recording management

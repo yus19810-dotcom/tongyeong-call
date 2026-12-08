@@ -1,0 +1,27 @@
+통영통합콜 V18 - 개인 사원 계정 / 관리자 등록 개편
+
+변경사항
+- 기관 공용 로그인 제거, 개인 아이디/비밀번호 로그인으로 변경
+- /admin.html 관리자 로그인 및 사원 등록/삭제/내선 변경 기능
+- 사원 등록 항목: 이름, 아이디, 비밀번호, Discord ID, 직급, 기관
+- 기관별 내선 자동 부여: 통영시청 100번대, 한국은행 200번대, 창원지방법원 300번대, 경남경찰청 400번대, 통영소방서 500번대, 한국도로교통공단 600번대
+- 비밀번호는 SHA-256 해시로 accounts JSON에 저장
+- ARS 음성 안내 문구를 더 명확하게 변경
+- 모바일 화면 터치 영역/레이아웃 보완
+
+관리자 로그인 기본값(배포 전 Render 환경변수에 반드시 지정)
+TIC_ADMIN_ID=tongyeong
+TIC_ADMIN_PASSWORD=관리자 전용 강력한 비밀번호 설정
+
+주의 / 아직 연결하지 않은 항목
+- Discord ID 입력/저장은 지원하지만, 실제 Discord OAuth 로그인은 Client ID/Secret/Redirect URI가 없어 이번 ZIP에는 연결하지 않았습니다. Discord Developer Portal에서 발급 후 별도 OAuth callback 구현이 필요합니다.
+- 기존 기관 공용 계정 데이터는 개인 사원 계정으로 자동 변환되지 않습니다. 관리자 패널에서 새 사원을 등록하세요.
+- 고유번호/인증번호 요청 및 상담원 전달 이벤트는 기존 WebSocket 경로를 유지하고 음성 안내 문구를 수정했습니다. 실제 iPhone Safari 음성 재생/양쪽 단말 통화는 배포 환경에서 반드시 실기기 테스트가 필요합니다.
+- 녹음 저장소는 Render 기본 파일시스템에서 재배포 시 유실될 수 있으므로 Persistent Disk 연결을 권장합니다.
+- SHA-256은 호환성을 위한 간단한 해시입니다. 실제 공개 서비스 전에는 bcrypt/argon2로 교체하세요.
+
+실행
+1) 압축 해제 후 npm install
+2) Render 환경변수에 TIC_ADMIN_ID, TIC_ADMIN_PASSWORD 설정
+3) npm start
+4) 메인: /  관리자: /admin.html
